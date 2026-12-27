@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breathcut · 录音静音裁剪</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="audio.js"></script>
+<script defer src="examples/desk.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M3 11v10M10 6v20M17 1v30M25 6v20M32 11v10M39 8v16"/></svg>Breathcut</h1>
+    <span>录音静音裁剪</span>
+    <button id="sample">载入示例</button>
+    <button id="open"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h9v3M2 5v14h17l3-8H5l-3 8"/></svg>打开录音</button>
+    <input id="file" type="file" accept="audio/*,.wav,.m4a,.mp3,.flac" hidden>
+  </header>
+  <div id="message" role="status"></div>
+  <section class="display" aria-label="原始波形">
+    <div class="filebar">
+      <strong id="name"></strong><small id="spec"></small>
+      <div class="legend"><i></i>将移除</div>
+    </div>
+    <div class="track">
+      <canvas aria-hidden="true"></canvas>
+      <div id="cursor"></div>
+      <input type="range" min="0" max="10000" value="0" id="seek" aria-label="原始录音进度">
+    </div>
+    <div class="transport">
+      <button id="home" aria-label="回到开头"><svg viewBox="0 0 20 20"><path d="M3 2v16M17 3 6 10l11 7z"/></svg></button>
+      <button id="play" aria-label="播放"><svg viewBox="0 0 20 20"><path d="M4 2v16l14-8z"/></svg></button>
+      <div id="clock"></div>
+      <div class="mode"><button id="raw" aria-pressed="true">原录音</button><button id="edit" aria-pressed="false">剪完后</button></div>
+    </div>
+  </section>
+  <section class="knobs" aria-label="静音识别参数">
+    <label>静音阈值<output for="db"></output><input type="range" min="-66" max="-18" value="-40" id="db"></label>
+    <label>最短静音<output for="minimum"></output><input type="range" min="200" max="3000" step="50" value="700" id="minimum"></label>
+    <label>每侧留白<output for="pad"></output><input type="range" min="0" max="500" step="10" value="120" id="pad"></label>
+    <button id="reset">恢复默认</button>
+  </section>
+  <div class="bottom">
+    <section class="review">
+      <div class="head"><h2>停顿 <span id="count"></span></h2><button id="all"></button></div>
+      <div id="list"></div>
+      <p>点时间可从前半秒试听。调节参数后会重新选中所有可剪的停顿。</p>
+    </section>
+    <section class="mix">
+      <h2>剪完后</h2>
+      <div id="duration"></div>
+      <div id="summary"></div>
+      <button id="save"><svg viewBox="0 0 24 24"><path d="M12 2v13m-6-5 6 6 6-6M3 16v5h18v-5"/></svg>导出 WAV</button>
+      <small>16 位 PCM · 接缝淡入淡出 4 ms</small>
+    </section>
+  </div>
+</main>
+</body>
+</html>
